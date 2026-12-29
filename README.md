@@ -25,3 +25,6 @@ Plain JavaScript, no build step. Open the folder in VS Code and press F5.
 
 ## Note
 Unofficial extension. Covers chat only, not inline completions.
+
+## Files
+Get new version from realse section
