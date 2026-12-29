@@ -1,0 +1,29 @@
+{
+  "name": "farsirouter-chat",
+  "displayName": "Farsi Router for VS Code Chat",
+  "description": "Use Farsi Router models in the VS Code chat view",
+  "version": "0.1.0",
+  "publisher": "iman",
+  "license": "MIT",
+  "engines": { "vscode": "^1.104.0" },
+  "categories": ["AI", "Chat"],
+  "main": "./extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "languageModelChatProviders": [
+      { "vendor": "farsirouter", "displayName": "Farsi Router", "managementCommand": "farsirouter.manage" }
+    ],
+    "commands": [
+      { "command": "farsirouter.manage", "title": "Farsi Router: Manage (API key, models)" }
+    ],
+    "configuration": {
+      "title": "Farsi Router",
+      "properties": {
+        "farsirouter.baseUrl": { "type": "string", "default": "https://api.farsirouter.ir/v1", "scope": "application", "description": "OpenAI-compatible API base URL" },
+        "farsirouter.models": { "type": "array", "items": { "type": "string" }, "default": [], "description": "Model IDs to show in chat. Empty = all." },
+        "farsirouter.contextLength": { "type": "number", "default": 128000, "description": "Fallback context window when the API does not report one" },
+        "farsirouter.maxOutputTokens": { "type": "number", "default": 8192, "description": "Fallback max output tokens when the API does not report one" }
+      }
+    }
+  }
+}
